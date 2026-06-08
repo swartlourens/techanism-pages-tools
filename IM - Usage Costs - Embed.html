@@ -1,0 +1,507 @@
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fragment+Mono:ital@0;1&display=swap" rel="stylesheet">
+<style>
+/* ----- WIDTH: edit here ----- */
+.im-usage-calc {
+  --content-w: 75%;
+  --content-max: 1200px;
+  width: var(--content-w);
+  max-width: var(--content-max);
+}
+.im-usage-calc .foot-inner {
+  width: var(--content-w);
+  max-width: var(--content-max);
+}
+/* ----- end width ----- */
+.im-usage-calc-wrap{width:100%;display:flex;justify-content:center}
+.im-usage-calc,.im-usage-calc *,.im-usage-calc *::before,.im-usage-calc *::after{box-sizing:border-box;margin:0;padding:0}
+.im-usage-calc{font-family:'Fragment Mono',monospace;font-size:16px;line-height:1.5;color:#202b30;-webkit-font-smoothing:antialiased;background:transparent;margin-left:auto;margin-right:auto;padding:0 24px}
+.im-usage-calc .page{width:100%;padding:0 0 120px}
+.im-usage-calc .foot{position:fixed;bottom:0;left:0;right:0;background:#202b30;padding:14px 24px;z-index:9999}
+.im-usage-calc{
+  --bg:#fffeff;
+  --dark:#202b30;
+  --yellow:#ffee32;
+  --ybg:#ffee3220;
+  --surface:#f0f1ef;
+  --surface2:#e4e5e3;
+  --border:#d0d1cf;
+  --muted:#6e7e82;
+  --muted2:#a8b3b6;
+  --font:'Fragment Mono',monospace;
+  --mono:'Fragment Mono',monospace;
+  --content-w:75%;
+  --content-max:1200px;
+  --xs:0.6875rem;
+  --sm:0.75rem;
+  --md:0.8125rem;
+  --lg:0.875rem;
+}.im-usage-calc .page{width:100%;padding:44px 0 140px}.im-usage-calc .eyebrow{font-size:var(--sm);letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:8px;text-align:center}.im-usage-calc h1{font-size:clamp(1.375rem,4vw,1.875rem);font-weight:600;letter-spacing:-.02em;color:#202b30;margin-bottom:8px;text-align:center}.im-usage-calc h1 mark{background:#ffee32;color:#202b30;padding:1px 5px;border-radius:3px;font-style:normal}.im-usage-calc .intro{font-size:1rem;color:var(--muted);line-height:1.65;max-width:520px;margin:0 auto 32px;font-weight:400;text-align:center}.im-usage-calc .presets{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:32px;justify-content:center}.im-usage-calc .pbtn{background:#fffeff;border:1px solid var(--border);color:var(--muted);padding:7px 15px;border-radius:40px;font-family:inherit;font-size:var(--md);cursor:pointer;transition:all .15s;white-space:nowrap}.im-usage-calc .pbtn:hover{border-color:#202b30;color:#202b30}.im-usage-calc .pbtn.on{background:#ffee32;border-color:#d4c800;color:#202b30;font-weight:600}.im-usage-calc .sec{font-size:var(--xs);letter-spacing:.16em;text-transform:uppercase;color:var(--muted2);padding-bottom:8px;border-bottom:1px solid var(--border);margin:28px 0 0}.im-usage-calc .sec-note{font-size:var(--xs);letter-spacing:0;text-transform:none;font-family:inherit;color:var(--muted);margin-left:6px}.im-usage-calc .sec-desc{font-size:var(--sm);color:var(--muted);line-height:1.5;margin:8px 0 12px}.im-usage-calc .col-hdr{display:grid;grid-template-columns:1fr 120px minmax(140px,156px);gap:8px;padding:4px 8px;margin-top:6px}.im-usage-calc .ch{font-size:var(--xs);letter-spacing:.1em;text-transform:uppercase;color:var(--muted2)}.im-usage-calc .ch.r{text-align:right}.im-usage-calc .trow{display:grid;grid-template-columns:1fr 120px minmax(140px,156px);align-items:center;gap:8px;padding:11px 8px;border-bottom:1px solid #ececea;border-radius:4px;transition:background .1s}.im-usage-calc .trow:hover{background:var(--surface)}.im-usage-calc .rleft{display:flex;align-items:flex-start;gap:6px}.im-usage-calc .rname{font-size:var(--lg);color:#202b30;line-height:1.3}.im-usage-calc .rdesc{font-size:var(--sm);color:var(--muted);margin-top:1px}.im-usage-calc .runit{font-family:var(--mono);font-size:var(--sm);color:var(--muted2);text-align:right;padding-right:2px}.im-usage-calc .rqty{display:flex;align-items:center;background:#fffeff;border:1px solid var(--border);border-radius:7px;overflow:hidden;height:44px;width:100%;max-width:156px;margin-left:auto}.im-usage-calc .rqty:focus-within{border-color:#202b30}.im-usage-calc .qb{background:#fffeff;border:none;color:#202b30;min-width:44px;width:44px;height:44px;font-size:1.125rem;cursor:pointer;display:flex;align-items:center;justify-content:center;font-weight:400;flex-shrink:0;padding:0;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:background .1s;line-height:1}.im-usage-calc .qb:first-child{border-right:1px solid var(--border)}.im-usage-calc .qb:last-child{border-left:1px solid var(--border)}.im-usage-calc .qb:hover{background:var(--surface)}.im-usage-calc .qb:active{background:var(--surface2)}.im-usage-calc .qdisp{font-family:var(--mono);font-size:var(--md);color:#202b30;flex:1;min-width:0;text-align:center;user-select:none;line-height:44px;padding:0 4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.im-usage-calc .block{transition:opacity .2s}.im-usage-calc .block.dim{opacity:.25;pointer-events:none}.im-usage-calc .rleft{display:flex;flex-direction:column;gap:1px}.im-usage-calc .rname-wrap{display:flex;align-items:center;gap:5px}.im-usage-calc .tip-wrap{position:relative;display:inline-flex;align-items:center;flex-shrink:0}.im-usage-calc .tip-icon{width:14px;height:14px;border-radius:50%;border:1px solid var(--border);background:var(--surface);color:var(--muted2);font-size:0.5rem;font-weight:600;display:flex;align-items:center;justify-content:center;cursor:default;user-select:none;font-family:inherit;flex-shrink:0;transition:border-color .1s,color .1s;line-height:1}.im-usage-calc .tip-icon:hover{border-color:var(--muted);color:var(--muted)}.im-usage-calc .tip-box{position:absolute;left:20px;top:-4px;background:#202b30;color:#f2f3f1;font-size:var(--sm);line-height:1.5;font-family:inherit;padding:9px 12px;border-radius:7px;width:min(210px,calc(100vw - 48px));z-index:100;pointer-events:none;opacity:0;transform:translateY(2px);transition:opacity .15s,transform .15s;white-space:normal;box-shadow:0 4px 16px rgba(0,0,0,.15)}.im-usage-calc .tip-wrap:hover .tip-box, .im-usage-calc .tip-wrap.open .tip-box{opacity:1;transform:translateY(0)}.im-usage-calc .addon-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:12px}.im-usage-calc .addon-grid.two-col{grid-template-columns:1fr 1fr}
+@media(max-width:600px){.im-usage-calc .addon-grid, .im-usage-calc .addon-grid.two-col{grid-template-columns:1fr}}.im-usage-calc .acard{border:2px solid var(--border);border-radius:10px;padding:16px 18px;cursor:pointer;transition:border-color .15s,background .15s;background:#fffeff;position:relative;user-select:none}.im-usage-calc .acard:hover{border-color:#202b30}.im-usage-calc .acard.on{border-color:#202b30;background:var(--ybg)}.im-usage-calc .achk{position:absolute;top:12px;right:12px;width:18px;height:18px;background:#ffee32;border:1px solid #d4c800;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:0.5625rem;font-weight:700;color:#202b30;opacity:0;transform:scale(.4);transition:all .15s}.im-usage-calc .acard.on .achk{opacity:1;transform:scale(1)}.im-usage-calc .aname{font-size:var(--lg);font-weight:600;color:#202b30;margin-bottom:3px}.im-usage-calc .aprice{font-family:var(--mono);font-size:1.1875rem;color:#202b30;margin-bottom:5px;line-height:1}.im-usage-calc .aprice small{font-family:inherit;font-size:var(--sm);color:var(--muted)}.im-usage-calc .adesc{font-size:var(--sm);color:var(--muted);line-height:1.5}.im-usage-calc .tier-row{display:flex;gap:14px;justify-content:center;width:100%;margin-top:4px}.im-usage-calc .tier-btn{flex:1;max-width:220px;background:#fffeff;border:1px solid var(--border);color:var(--muted);padding:12px 16px;border-radius:7px;font-family:inherit;font-size:var(--md);cursor:pointer;transition:all .15s;text-align:center;line-height:1.4}.im-usage-calc .tier-btn span{font-size:var(--xs);color:var(--muted2);display:block;margin-top:3px}.im-usage-calc .tier-btn:hover{border-color:#202b30;color:#202b30}.im-usage-calc .tier-btn.on{background:var(--yellow);border-color:#d4c800;color:#202b30;font-weight:600}.im-usage-calc .tier-btn.on span{color:#202b30}
+@media(max-width:600px){.im-usage-calc .tier-row{flex-direction:column;align-items:stretch}.im-usage-calc .tier-btn{max-width:none}}.im-usage-calc .curr-bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:28px;padding:13px 18px;background:var(--surface);border:1px solid var(--border);border-radius:10px}.im-usage-calc .clabel{font-size:var(--md);color:var(--muted)}.im-usage-calc select.csel{background:#fffeff;border:1px solid var(--border);color:#202b30;font-family:inherit;font-size:1rem;padding:10px 12px;border-radius:6px;outline:none;cursor:pointer;min-height:44px}.im-usage-calc select.csel:focus{border-color:#202b30}.im-usage-calc .rrow{display:flex;align-items:center;gap:8px;opacity:0;pointer-events:none;transition:opacity .15s;flex-wrap:wrap}.im-usage-calc .rrow.show{opacity:1;pointer-events:all}.im-usage-calc .rrow span{font-size:var(--md);color:var(--muted)}.im-usage-calc input.rin{background:#fffeff;border:1px solid var(--border);color:#202b30;font-family:var(--mono);font-size:1rem;padding:10px 12px;border-radius:6px;outline:none;width:88px;min-height:44px;text-align:center}.im-usage-calc input.rin:focus{border-color:#202b30}.im-usage-calc .note{margin-top:24px;padding:13px 16px;background:var(--surface);border-left:3px solid #ffee32;border-radius:8px;font-size:var(--md);color:var(--muted);line-height:1.6}.im-usage-calc .note strong{color:#202b30}.im-usage-calc .dim-row{opacity:.25;pointer-events:none}.im-usage-calc .foot-inner{margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}.im-usage-calc .flbl{font-size:var(--xs);letter-spacing:.15em;text-transform:uppercase;color:rgba(255,255,255,.4);margin-bottom:2px}.im-usage-calc .ftotal{font-family:var(--mono);font-size:1.625rem;color:#ffee32;line-height:1}.im-usage-calc .fconv{font-family:var(--mono);font-size:var(--md);color:rgba(255,255,255,.38);margin-top:3px}.im-usage-calc .fnote{font-size:var(--md);color:rgba(255,255,255,.5);max-width:220px;line-height:1.4}.im-usage-calc .rbtn{background:none;border:1px solid rgba(255,255,255,.2);color:rgba(255,255,255,.4);padding:10px 16px;border-radius:7px;font-family:inherit;font-size:var(--md);cursor:pointer;transition:all .15s;white-space:nowrap;min-height:44px}.im-usage-calc .rbtn:hover{border-color:#ffee32;color:#ffee32}
+@media(max-width:640px){.im-usage-calc .page{width:100%;max-width:none;padding:12px 0 118px}.im-usage-calc .intro{max-width:none;margin-bottom:20px}.im-usage-calc .presets{gap:6px;margin-bottom:20px}.im-usage-calc .sec{margin-top:18px}.im-usage-calc .sec-desc{margin:6px 0 8px}.im-usage-calc .col-hdr{display:none}.im-usage-calc .trow{grid-template-columns:1fr;gap:8px;padding:10px 0;align-items:stretch}.im-usage-calc .runit{text-align:left;padding-right:0}.im-usage-calc .runit::before{content:'Rate: ';color:var(--muted);font-family:inherit}.im-usage-calc .rqty{max-width:none;margin-left:0;height:48px}.im-usage-calc .qb{min-width:48px;width:48px;height:48px}.im-usage-calc .qdisp{line-height:48px;font-size:1rem}.im-usage-calc .acard{padding:12px 10px}.im-usage-calc .curr-bar{flex-direction:column;align-items:stretch;gap:8px;margin-top:18px;padding:10px}.im-usage-calc select.csel{width:100%}.im-usage-calc .rrow{width:100%}.im-usage-calc input.rin{flex:1;width:auto;min-width:0;max-width:none}.im-usage-calc .note{margin-top:16px;padding:10px 12px}.im-usage-calc .foot{padding:10px 8px calc(10px + env(safe-area-inset-bottom,0px))}.im-usage-calc .foot-inner{width:100%;max-width:none;align-items:stretch;gap:10px}.im-usage-calc .fnote{max-width:none}
+}@media(max-width:500px){.im-usage-calc .tip-box{left:auto;right:0;top:20px}.im-usage-calc .foot-inner{flex-direction:column;align-items:flex-start}.im-usage-calc .ftotal{font-size:1.25rem}}
+@media(max-width:640px){
+.im-usage-calc{width:100%;max-width:none;padding:0 8px}
+.im-usage-calc .foot-inner{width:100%;max-width:none}
+.im-usage-calc .page{padding:12px 0 118px}
+.im-usage-calc .foot{padding:10px 8px calc(10px + env(safe-area-inset-bottom,0px))}
+}
+</style>
+<div class="im-usage-calc-wrap">
+<div class="im-usage-calc">
+<div class="page">
+
+  <h1>Usage <mark>Pricing</mark></h1>
+  <p class="intro">Your subscription covers the core platform. These usage-based costs only apply when you actively use these features. Adjust quantities to estimate your monthly bill.</p>
+
+  <!-- Presets -->
+  <div class="presets">
+    <button class="pbtn" data-key="zero"    onclick="applyPreset('zero',this)">⬜ Start from zero</button>
+    <button class="pbtn" data-key="starter" onclick="applyPreset('starter',this)">🌱 Just starting out</button>
+    <button class="pbtn" data-key="small"   onclick="applyPreset('small',this)">📈 Small business</button>
+    <button class="pbtn" data-key="active"  onclick="applyPreset('active',this)">🚀 Actively marketing</button>
+  </div>
+
+  <!-- Add-on subscriptions — at top -->
+  <div class="sec">Monthly Add-Ons</div>
+  <p class="sec-desc">Flat monthly subscriptions that unlock additional features. Select any that apply to include in your estimate.</p>
+  <div class="addon-grid" style="grid-template-columns:1fr 1fr">
+    <div class="acard" id="card-ai" onclick="toggleAddon('ai')">
+      <div class="achk" id="chk-ai">✓</div>
+      <div class="aname">AI Employee</div>
+      <div class="aprice">$179 <small>/ month</small></div>
+      <div class="adesc">Covers all AI features below with no per-use charges — Voice AI, Conversation AI, Reviews AI, Funnel AI &amp; Content AI.</div>
+    </div>
+    <div class="acard" id="card-wa" onclick="toggleAddon('wa')">
+      <div class="achk" id="chk-wa">✓</div>
+      <div class="aname">WhatsApp</div>
+      <div class="aprice">$29 <small>/ month</small></div>
+      <div class="adesc">Enables WhatsApp messaging on your account. Meta's per-message fees are separate and billed directly by Meta.</div>
+    </div>
+  </div>
+
+  <!-- AI Features -->
+  <div class="block" id="blk-ai">
+    <div class="sec">AI Features <span class="sec-note">(included with AI Employee add-on — no per-use charges)</span></div>
+    <div class="col-hdr"><div class="ch">Feature</div><div class="ch r">Rate (USD)</div><div class="ch r">Qty / mo</div></div>
+
+    <div class="trow">
+      <div class="rleft"><div class="rname-wrap"><div class="rname">Content AI — Images</div><div class="tip-wrap"><div class="tip-icon" onclick="toggleTip(this)">i</div><div class="tip-box">AI generates images for your content — social posts, blog headers, ad creatives.</div></div></div><div class="rdesc">per image generated</div></div>
+      <div class="runit">$0.12 / image</div>
+      <div class="rqty"><button class="qb" onclick="step('img',-5)">−</button><div class="qdisp" id="disp-img" data-id="img" data-step="5" data-val="0">0</div><button class="qb" onclick="step('img',5)">+</button></div>
+    </div>
+
+    <div class="trow">
+      <div class="rleft"><div class="rname-wrap"><div class="rname">Content AI — Words</div><div class="tip-wrap"><div class="tip-icon" onclick="toggleTip(this)">i</div><div class="tip-box">AI writes copy for you — emails, landing pages, social captions. Billed per 1,000 words generated.</div></div></div><div class="rdesc">words generated — billed per 1,000</div></div>
+      <div class="runit">$0.18 / 1k words</div>
+      <div class="rqty"><button class="qb" onclick="step('words',-1000)">−</button><div class="qdisp" id="disp-words" data-id="words" data-step="1000" data-val="0">0</div><button class="qb" onclick="step('words',1000)">+</button></div>
+    </div>
+
+    <div class="trow">
+      <div class="rleft"><div class="rname-wrap"><div class="rname">Conversation AI</div><div class="tip-wrap"><div class="tip-icon" onclick="toggleTip(this)">i</div><div class="tip-box">AI handles live chat on your website or in automations — responds to leads, books appointments, answers FAQs. Charged per message.</div></div></div><div class="rdesc">per message (webchat / automation)</div></div>
+      <div class="runit">$0.028 / message</div>
+      <div class="rqty"><button class="qb" onclick="step('chat',-100)">−</button><div class="qdisp" id="disp-chat" data-id="chat" data-step="100" data-val="0">0</div><button class="qb" onclick="step('chat',100)">+</button></div>
+    </div>
+
+    <div class="trow">
+      <div class="rleft"><div class="rname-wrap"><div class="rname">Funnel AI</div><div class="tip-wrap"><div class="tip-icon" onclick="toggleTip(this)">i</div><div class="tip-box">AI builds an entire funnel — pages, copy, and structure — from a prompt. Most businesses only use this a handful of times.</div></div></div><div class="rdesc">per complete funnel built by AI</div></div>
+      <div class="runit">$1.98 / funnel</div>
+      <div class="rqty"><button class="qb" onclick="step('funnel',-1)">−</button><div class="qdisp" id="disp-funnel" data-id="funnel" data-step="1" data-val="0">0</div><button class="qb" onclick="step('funnel',1)">+</button></div>
+    </div>
+
+    <div class="trow">
+      <div class="rleft"><div class="rname-wrap"><div class="rname">Reviews AI</div><div class="tip-wrap"><div class="tip-icon" onclick="toggleTip(this)">i</div><div class="tip-box">AI automatically writes personalised responses to your Google and Facebook reviews. Cost is per response generated.</div></div></div><div class="rdesc">per auto-generated review response</div></div>
+      <div class="runit">$0.04 / response</div>
+      <div class="rqty"><button class="qb" onclick="step('reviews',-5)">−</button><div class="qdisp" id="disp-reviews" data-id="reviews" data-step="5" data-val="0">0</div><button class="qb" onclick="step('reviews',5)">+</button></div>
+    </div>
+
+    <div class="trow">
+      <div class="rleft"><div class="rname-wrap"><div class="rname">Voice AI</div><div class="tip-wrap"><div class="tip-icon" onclick="toggleTip(this)">i</div><div class="tip-box">An AI voice agent that handles inbound or outbound calls — books appointments, qualifies leads, answers questions. Charged per minute.</div></div></div><div class="rdesc">per minute of AI voice call</div></div>
+      <div class="runit">$0.182 / min</div>
+      <div class="rqty"><button class="qb" onclick="step('voice',-10)">−</button><div class="qdisp" id="disp-voice" data-id="voice" data-step="10" data-val="0">0</div><button class="qb" onclick="step('voice',10)">+</button></div>
+    </div>
+
+    <div class="trow">
+      <div class="rleft"><div class="rname-wrap"><div class="rname">Workflow AI — Inputs</div><div class="tip-wrap"><div class="tip-icon" onclick="toggleTip(this)">i</div><div class="tip-box">AI used inside automations to read or classify content — e.g. reading an incoming email or form. Billed per 750,000 words processed.</div></div></div><div class="rdesc">words processed as input — billed per 750,000</div></div>
+      <div class="runit">$0.90 / 750k words</div>
+      <div class="rqty"><button class="qb" onclick="step('wai',-750000)">−</button><div class="qdisp" id="disp-wai" data-id="wai" data-step="750000" data-val="0">0</div><button class="qb" onclick="step('wai',750000)">+</button></div>
+    </div>
+
+    <div class="trow">
+      <div class="rleft"><div class="rname-wrap"><div class="rname">Workflow AI — Outputs</div><div class="tip-wrap"><div class="tip-icon" onclick="toggleTip(this)">i</div><div class="tip-box">AI used inside automations to generate content — e.g. drafting a reply or summary. Billed per 750,000 words output.</div></div></div><div class="rdesc">words generated as output — billed per 750,000</div></div>
+      <div class="runit">$3.60 / 750k words</div>
+      <div class="rqty"><button class="qb" onclick="step('wao',-750000)">−</button><div class="qdisp" id="disp-wao" data-id="wao" data-step="750000" data-val="0">0</div><button class="qb" onclick="step('wao',750000)">+</button></div>
+    </div>
+  </div>
+
+  <!-- Email -->
+  <div class="sec">Email</div>
+  <div class="col-hdr"><div class="ch">Feature</div><div class="ch r">Rate (USD)</div><div class="ch r">Qty / mo</div></div>
+  <div class="trow">
+    <div class="rleft"><div class="rname-wrap"><div class="rname">Emails sent</div><div class="tip-wrap"><div class="tip-icon" onclick="toggleTip(this)">i</div><div class="tip-box">Outbound emails sent via the platform — newsletters, automation sequences, follow-ups. Billed per 1,000 emails.</div></div></div><div class="rdesc">billed per 1,000 emails sent</div></div>
+    <div class="runit">$1.00 / 1k emails</div>
+    <div class="rqty"><button class="qb" onclick="step('email',-1000)">−</button><div class="qdisp" id="disp-email" data-id="email" data-step="1000" data-val="0">0</div><button class="qb" onclick="step('email',1000)">+</button></div>
+  </div>
+
+  <!-- Phone SA -->
+  <div class="sec">Phone System — South Africa</div>
+  <div class="col-hdr"><div class="ch">Feature</div><div class="ch r">Rate (USD)</div><div class="ch r">Qty / mo</div></div>
+
+  <div class="trow">
+    <div class="rleft"><div class="rname-wrap"><div class="rname">Local Number</div><div class="tip-wrap"><div class="tip-icon" onclick="toggleTip(this)">i</div><div class="tip-box">A local SA landline-style number for your account — for tracking calls, SMS, or forwarding. Charged per number per month.</div></div></div><div class="rdesc">per number per month</div></div>
+    <div class="runit">$1.80 / number</div>
+    <div class="rqty"><button class="qb" onclick="step('sa-local',-1)">−</button><div class="qdisp" id="disp-sa-local" data-id="sa-local" data-step="1" data-val="0">0</div><button class="qb" onclick="step('sa-local',1)">+</button></div>
+  </div>
+
+  <div class="trow">
+    <div class="rleft"><div class="rname-wrap"><div class="rname">Mobile Number</div><div class="tip-wrap"><div class="tip-icon" onclick="toggleTip(this)">i</div><div class="tip-box">A South African mobile number (08x format). Used when you need a cell-style number for your business.</div></div></div><div class="rdesc">per number per month</div></div>
+    <div class="runit">$4.80 / number</div>
+    <div class="rqty"><button class="qb" onclick="step('sa-mobile',-1)">−</button><div class="qdisp" id="disp-sa-mobile" data-id="sa-mobile" data-step="1" data-val="0">0</div><button class="qb" onclick="step('sa-mobile',1)">+</button></div>
+  </div>
+
+  <div class="trow">
+    <div class="rleft"><div class="rname-wrap"><div class="rname">Outgoing Calls</div><div class="tip-wrap"><div class="tip-icon" onclick="toggleTip(this)">i</div><div class="tip-box">Per-minute charge for outgoing calls made through the platform to SA numbers. Inbound calls are not charged per minute.</div></div></div><div class="rdesc">per minute</div></div>
+    <div class="runit">$0.0599 / min</div>
+    <div class="rqty"><button class="qb" onclick="step('sa-calls',-30)">−</button><div class="qdisp" id="disp-sa-calls" data-id="sa-calls" data-step="30" data-val="0">0</div><button class="qb" onclick="step('sa-calls',30)">+</button></div>
+  </div>
+
+  <div class="trow">
+    <div class="rleft"><div class="rname-wrap"><div class="rname">SMS</div><div class="tip-wrap"><div class="tip-icon" onclick="toggleTip(this)">i</div><div class="tip-box">SMS sent to SA numbers via the platform. A segment is ~160 characters — longer messages use multiple segments.</div></div></div><div class="rdesc">per segment (~160 chars)</div></div>
+    <div class="runit">$0.09 / segment</div>
+    <div class="rqty"><button class="qb" onclick="step('sa-sms',-10)">−</button><div class="qdisp" id="disp-sa-sms" data-id="sa-sms" data-step="10" data-val="0">0</div><button class="qb" onclick="step('sa-sms',10)">+</button></div>
+  </div>
+
+  <!-- Phone US -->
+  <div class="sec">Phone System — United States</div>
+  <div class="col-hdr"><div class="ch">Feature</div><div class="ch r">Rate (USD)</div><div class="ch r">Qty / mo</div></div>
+
+  <div class="trow">
+    <div class="rleft"><div class="rname-wrap"><div class="rname">Local Number</div><div class="tip-wrap"><div class="tip-icon" onclick="toggleTip(this)">i</div><div class="tip-box">A US local number for your account — for calling, SMS, or tracking US leads. Required before sending texts to US contacts.</div></div></div><div class="rdesc">per number per month</div></div>
+    <div class="runit">$1.73 / number</div>
+    <div class="rqty"><button class="qb" onclick="step('us-local',-1)">−</button><div class="qdisp" id="disp-us-local" data-id="us-local" data-step="1" data-val="0">0</div><button class="qb" onclick="step('us-local',1)">+</button></div>
+  </div>
+
+  <div class="trow">
+    <div class="rleft"><div class="rname-wrap"><div class="rname">Outgoing Calls</div><div class="tip-wrap"><div class="tip-icon" onclick="toggleTip(this)">i</div><div class="tip-box">Per-minute charge for outgoing calls to US numbers. Very low rate.</div></div></div><div class="rdesc">per minute</div></div>
+    <div class="runit">$0.0168 / min</div>
+    <div class="rqty"><button class="qb" onclick="step('us-calls',-30)">−</button><div class="qdisp" id="disp-us-calls" data-id="us-calls" data-step="30" data-val="0">0</div><button class="qb" onclick="step('us-calls',30)">+</button></div>
+  </div>
+
+  <div class="trow">
+    <div class="rleft"><div class="rname-wrap"><div class="rname">SMS / Text</div><div class="tip-wrap"><div class="tip-icon" onclick="toggleTip(this)">i</div><div class="tip-box">SMS sent to US numbers. A US local number is required before sending US texts.</div></div></div><div class="rdesc">per segment (~160 chars)</div></div>
+    <div class="runit">$0.01 / segment</div>
+    <div class="rqty"><button class="qb" onclick="step('us-sms',-10)">−</button><div class="qdisp" id="disp-us-sms" data-id="us-sms" data-step="10" data-val="0">0</div><button class="qb" onclick="step('us-sms',10)">+</button></div>
+  </div>
+
+  <!-- Utility -->
+  <div class="sec">Utility</div>
+  <div class="col-hdr"><div class="ch">Feature</div><div class="ch r">Rate (USD)</div><div class="ch r">Qty / mo</div></div>
+
+  <div class="trow">
+    <div class="rleft"><div class="rname-wrap"><div class="rname">Auto-Complete Address</div><div class="tip-wrap"><div class="tip-icon" onclick="toggleTip(this)">i</div><div class="tip-box">Auto-fills and validates address fields on forms using Google Places. Improves data quality when capturing leads. Charged per successful completion.</div></div></div><div class="rdesc">per address lookup completed</div></div>
+    <div class="runit">$0.01 / lookup</div>
+    <div class="rqty"><button class="qb" onclick="step('addr',-10)">−</button><div class="qdisp" id="disp-addr" data-id="addr" data-step="10" data-val="0">0</div><button class="qb" onclick="step('addr',10)">+</button></div>
+  </div>
+
+  <div class="trow">
+    <div class="rleft"><div class="rname-wrap"><div class="rname">Domain Purchase</div><div class="tip-wrap"><div class="tip-icon" onclick="toggleTip(this)">i</div><div class="tip-box">Register a domain directly through the platform. Actual cost is $15/year — shown here as a monthly equivalent. Price varies by TLD (.com, etc.).</div></div></div><div class="rdesc">annual fee shown as monthly equivalent</div></div>
+    <div class="runit">$1.25 / domain/mo</div>
+    <div class="rqty"><button class="qb" onclick="step('domain',-1)">−</button><div class="qdisp" id="disp-domain" data-id="domain" data-step="1" data-val="0">0</div><button class="qb" onclick="step('domain',1)">+</button></div>
+  </div>
+
+  <div class="trow">
+    <div class="rleft"><div class="rname-wrap"><div class="rname">Email Validation</div><div class="tip-wrap"><div class="tip-icon" onclick="toggleTip(this)">i</div><div class="tip-box">Checks whether an email address is real and deliverable before sending. Helps protect your sender reputation. Cost is per email address checked.</div></div></div><div class="rdesc">per email address validated</div></div>
+    <div class="runit">$0.0037 / email</div>
+    <div class="rqty"><button class="qb" onclick="step('valid',-100)">−</button><div class="qdisp" id="disp-valid" data-id="valid" data-step="100" data-val="0">0</div><button class="qb" onclick="step('valid',100)">+</button></div>
+  </div>
+
+  <div class="trow" id="row-triggers">
+    <div class="rleft"><div class="rname-wrap"><div class="rname">Premium Triggers &amp; Actions</div><div class="tip-wrap"><div class="tip-icon" onclick="toggleTip(this)">i</div><div class="tip-box">Advanced workflow actions beyond standard automations — e.g. conditional logic, third-party triggers, or custom integrations. Charged per execution.</div></div></div><div class="rdesc">per workflow action execution</div></div>
+    <div class="runit">$0.015 / action</div>
+    <div class="rqty"><button class="qb" onclick="step('triggers',-100)">−</button><div class="qdisp" id="disp-triggers" data-id="triggers" data-step="100" data-val="0">0</div><button class="qb" onclick="step('triggers',100)">+</button></div>
+  </div>
+
+  <!-- WhatsApp Usage (only when WA add-on active) -->
+  <div class="block dim" id="blk-wa">
+    <div class="sec">WhatsApp Usage <span class="sec-note">(requires WhatsApp add-on — billed by Meta)</span></div>
+    <div class="col-hdr"><div class="ch">Template Type</div><div class="ch r">Rate (USD)</div><div class="ch r">Qty / mo</div></div>
+
+    <div class="trow">
+      <div class="rleft"><div class="rname-wrap"><div class="rname">Marketing messages</div><div class="tip-wrap"><div class="tip-icon" onclick="toggleTip(this)">i</div><div class="tip-box">Promotional messages, offers, newsletters — any message that promotes your business. Highest per-message rate.</div></div></div><div class="rdesc">per message</div></div>
+      <div class="runit">~$0.08 / message</div>
+      <div class="rqty"><button class="qb" onclick="step('wa-mkt',-50)">−</button><div class="qdisp" id="disp-wa-mkt" data-id="wa-mkt" data-step="50" data-val="0">0</div><button class="qb" onclick="step('wa-mkt',50)">+</button></div>
+    </div>
+
+    <div class="trow">
+      <div class="rleft"><div class="rname-wrap"><div class="rname">Utility messages</div><div class="tip-wrap"><div class="tip-icon" onclick="toggleTip(this)">i</div><div class="tip-box">Transactional messages triggered by a customer action — booking confirmations, reminders, receipts. Lower rate than marketing.</div></div></div><div class="rdesc">per message</div></div>
+      <div class="runit">~$0.03 / message</div>
+      <div class="rqty"><button class="qb" onclick="step('wa-util',-50)">−</button><div class="qdisp" id="disp-wa-util" data-id="wa-util" data-step="50" data-val="0">0</div><button class="qb" onclick="step('wa-util',50)">+</button></div>
+    </div>
+  </div>
+
+  <!-- Other available add-ons -->
+  <div class="sec" style="margin-top:36px">Other Add-Ons</div>
+  <p class="sec-desc">Optional flat-rate add-ons. Select any to include in your estimate.</p>
+  <div class="addon-grid" style="grid-template-columns:1fr 1fr 1fr">
+
+    <div class="acard" id="card-adman" onclick="toggleAddon('adman')">
+      <div class="achk" id="chk-adman">✓</div>
+      <div class="aname">Ad Manager</div>
+      <div class="aprice">$19 <small>/ month</small></div>
+      <div class="adesc">Run Facebook and Google ad campaigns directly from the platform. Manage budgets, creatives, and results in one place.</div>
+    </div>
+
+    <div class="acard" id="card-portal" onclick="toggleAddon('portal')">
+      <div class="achk" id="chk-portal">✓</div>
+      <div class="aname">Branded Client Portal</div>
+      <div class="aprice">$49 <small>/ month</small></div>
+      <div class="adesc">A white-labelled mobile app under your brand. Clients use it to access their dashboard, conversations, and appointments.</div>
+    </div>
+
+    <div class="acard" id="card-wp" onclick="toggleAddon('wp')">
+      <div class="achk" id="chk-wp">✓</div>
+      <div class="aname">WordPress Hosting</div>
+      <div class="aprice">$29 <small>/ month</small></div>
+      <div class="adesc">Managed WordPress site hosted and provisioned directly through the platform. Ideal for business websites alongside your CRM.</div>
+    </div>
+
+    <div class="acard" id="card-wfpro" onclick="toggleAddon('wfpro')" style="grid-column:1/-1">
+      <div class="achk" id="chk-wfpro">✓</div>
+      <div class="aname">Workflow Pro</div>
+      <div class="aprice" id="wfpro-price">$10 <small>/ month</small></div>
+      <div class="adesc" style="margin-bottom:10px">Increases your monthly automation run limit. Includes Premium Triggers &amp; Actions — no per-execution charge when active. Choose a tier based on your expected volume.</div>
+      <div class="tier-row" onclick="event.stopPropagation()">
+        <button class="tier-btn" data-tier="starter" onclick="setWFTier('starter',this)">Starter — $10/mo<br><span>10,000 runs incl.</span></button>
+        <button class="tier-btn" data-tier="growth" onclick="setWFTier('growth',this)">Growth — $25/mo<br><span>30,000 runs incl.</span></button>
+        <button class="tier-btn" data-tier="scale" onclick="setWFTier('scale',this)">Scale — $50/mo<br><span>65,000 runs incl.</span></button>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Currency -->
+  <div class="curr-bar">
+    <span class="clabel">Show total in</span>
+    <select class="csel" id="cSel" onchange="onCurr()">
+      <option value="USD">USD ($) — default</option>
+      <option value="ZAR">ZAR (R) — enter rate</option>
+      <option value="custom">Other currency — enter rate</option>
+    </select>
+    <div class="rrow" id="rateRow">
+      <span>1 USD =</span>
+      <input class="rin" type="number" id="rateIn" value="16.48" min="0.01" step="0.01" placeholder="rate" oninput="calc()">
+      <span id="rateSym">R</span>
+    </div>
+  </div>
+
+  <div class="note" style="margin-top:24px">
+    <strong>Notes:</strong> Workflow AI cost depends on the model selected. Domain pricing varies by TLD. WhatsApp per-message fees are charged directly by Meta. All prices in USD.
+  </div>
+
+</div>
+
+<!-- Footer -->
+<div class="foot">
+  <div class="foot-inner">
+    <div>
+      <div class="flbl">Estimated monthly cost</div>
+      <div class="ftotal" id="fTotal">$0.00</div>
+      <div class="fconv" id="fConv" style="display:none"></div>
+    </div>
+    <div class="fnote" id="fNote">Adjust quantities above to estimate your bill.</div>
+    <button class="rbtn" onclick="applyPreset('zero',null)">↺ Reset</button>
+  </div>
+</div>
+</div>
+</div>
+<script>
+
+let addons={ai:false,wa:false,adman:false,portal:false,wp:false,wfpro:false};
+let wfproTier=10;
+const WFPRO={starter:{price:10,runs:10000},growth:{price:25,runs:30000},scale:{price:50,runs:65000}};
+
+// [id, rate per unit] — all rates are "charged to customer"
+const ITEMS=[
+  ['img',      0.12      ],  // $0.12/image (charged to customer per screenshot)
+  ['words',    0.00018   ],  // $0.18/1k words = $0.00018/word
+  ['chat',     0.028     ],  // $0.028/message
+  ['funnel',   1.98      ],  // per funnel
+  ['reviews',  0.04      ],  // $0.04/response
+  ['voice',    0.182     ],  // $0.182/min
+  ['wai',      0.0000012 ],  // $0.90/750k words
+  ['wao',      0.0000048 ],  // $3.60/750k words
+  ['email',    0.001     ],  // $0.001/email ($1/1k)
+  ['sa-local', 1.80      ],
+  ['sa-mobile',4.80      ],
+  ['sa-calls', 0.05988   ],  // Twilio mobile $0.0499 × 1.2
+  ['sa-sms',   0.09      ],
+  ['us-local', 1.73      ],
+  ['us-calls', 0.0168    ],  // same markup
+  ['us-sms',   0.01      ],  // per screenshot: $0.01/segment
+  ['addr',     0.01      ],
+  ['domain',   1.25      ],  // $15/yr ÷ 12
+  ['valid',    0.0037    ],  // $0.0037/email per screenshot
+  ['triggers', 0.015     ],  // corrected
+  ['wa-mkt',   0.08      ],
+  ['wa-util',  0.03      ],
+];
+
+const AI_IDS=['img','words','chat','funnel','reviews','voice','wai','wao'];
+const WA_IDS=['wa-mkt','wa-util'];
+
+const PRESETS={
+  zero:   {},
+  starter:{email:1000, reviews:5, 'sa-local':1},
+  small:  {email:3000, chat:200, reviews:15, img:5, words:1000, funnel:1,
+           'sa-local':1, 'sa-calls':60, 'sa-sms':50,
+           'wa-mkt':50, 'wa-util':50, wa_addon:true},
+  active: {email:8000, chat:500, reviews:30, voice:30, img:20, words:5000, funnel:3,
+           wai:750000, wao:750000,
+           'sa-local':1, 'sa-calls':150, 'sa-sms':200,
+           'us-local':1, 'us-calls':60, 'us-sms':100,
+           triggers:500, 'wa-mkt':100, 'wa-util':100,
+           ai:true, wa_addon:true, adman:true},
+};
+
+// Store values in a plain object (no hidden inputs needed)
+const vals={};
+ITEMS.forEach(([id])=>vals[id]=0);
+
+function fmt(n){
+  if(n===0) return '0';
+  return Number(n).toLocaleString('en-US');
+}
+
+function setVal(id, v){
+  vals[id]=Math.max(0,v);
+  const disp=document.getElementById('disp-'+id);
+  if(disp) disp.textContent=fmt(vals[id]);
+}
+
+function g(id){ return vals[id]||0; }
+
+function step(id, d){
+  setVal(id, (vals[id]||0)+d);
+  calc();
+}
+
+function applyPreset(key, btn){
+  document.querySelectorAll('.pbtn').forEach(b=>b.classList.remove('on'));
+  if(btn) btn.classList.add('on');
+  const p=PRESETS[key]||{};
+  ITEMS.forEach(([id])=> setVal(id, p[id]||0));
+  addons.ai=!!p.ai; addons.wa=!!p.wa_addon;
+  addons.adman=!!p.adman; addons.portal=false; addons.wp=false; addons.wfpro=false;
+  syncCards(); calc();
+}
+
+function toggleAddon(type){ addons[type]=!addons[type]; syncCards(); calc(); }
+
+function syncCards(){
+  ['ai','wa','adman','portal','wp','wfpro'].forEach(t=>{
+    const c=document.getElementById('card-'+t);
+    const k=document.getElementById('chk-'+t);
+    if(!c) return;
+    if(addons[t]){c.classList.add('on');k.style.opacity='1';k.style.transform='scale(1)';}
+    else{c.classList.remove('on');k.style.opacity='0';k.style.transform='scale(.4)';}
+  });
+  document.getElementById('blk-ai').classList.toggle('dim', addons.ai);
+  document.getElementById('blk-wa').classList.toggle('dim', !addons.wa);
+  const trow=document.getElementById('row-triggers');
+  if(trow) trow.classList.toggle('dim-row', addons.wfpro);
+  const tierByPrice=Object.fromEntries(Object.entries(WFPRO).map(([k,v])=>[v.price,k]));
+  document.querySelectorAll('.tier-btn').forEach(b=>{
+    b.classList.toggle('on', addons.wfpro && b.dataset.tier===tierByPrice[wfproTier]);
+  });
+  updateWfproPrice();
+}
+
+function fmtPerRun(price,runs){
+  const n=price/runs;
+  return n>=0.001?n.toFixed(3):n.toFixed(4);
+}
+
+function updateWfproPrice(){
+  const tier=Object.values(WFPRO).find(t=>t.price===wfproTier)||WFPRO.starter;
+  const perRun=fmtPerRun(tier.price,tier.runs);
+  const el=document.getElementById('wfpro-price');
+  if(addons.wfpro){
+    el.innerHTML=`$${tier.price} <small>/ month</small> <small style="color:var(--muted)">· ~$${perRun} per run</small>`;
+  } else {
+    el.innerHTML=`$${tier.price} <small>/ month</small>`;
+  }
+}
+
+function setWFTier(tier, btn){
+  if(addons.wfpro && btn.classList.contains('on')){
+    addons.wfpro=false;
+    syncCards(); calc();
+    return;
+  }
+  wfproTier=WFPRO[tier].price;
+  addons.wfpro=true;
+  syncCards(); calc();
+}
+
+function toggleTip(icon){
+  const wrap=icon.closest('.tip-wrap');
+  const isOpen=wrap.classList.contains('open');
+  document.querySelectorAll('.tip-wrap.open').forEach(w=>w.classList.remove('open'));
+  if(!isOpen) wrap.classList.add('open');
+}
+document.addEventListener('click', e=>{
+  if(!e.target.closest('.tip-wrap')) document.querySelectorAll('.tip-wrap.open').forEach(w=>w.classList.remove('open'));
+});
+
+function onCurr(){
+  const v=document.getElementById('cSel').value;
+  const row=document.getElementById('rateRow');
+  const ri=document.getElementById('rateIn');
+  const rs=document.getElementById('rateSym');
+  if(v==='USD'){ row.classList.remove('show'); }
+  else if(v==='ZAR'){ row.classList.add('show'); ri.value='16.48'; rs.textContent='R'; }
+  else { row.classList.add('show'); ri.value=''; rs.textContent='?'; }
+  calc();
+}
+
+function calc(){
+  let total=0;
+  if(addons.ai)     total+=179;
+  if(addons.wa)     total+=29;
+  if(addons.adman)  total+=19;
+  if(addons.portal) total+=49;
+  if(addons.wp)     total+=29;
+  if(addons.wfpro)  total+=wfproTier;
+
+  ITEMS.forEach(([id,rate])=>{
+    if(AI_IDS.includes(id) && addons.ai) return;
+    if(WA_IDS.includes(id) && !addons.wa) return;
+    if(id==='triggers' && addons.wfpro) return; // included in Workflow Pro
+    const qty=g(id);
+    if(qty) total+=qty*rate;
+  });
+
+  document.getElementById('fTotal').textContent=`$${total.toFixed(2)}`;
+
+  const sel=document.getElementById('cSel').value;
+  const rate=parseFloat(document.getElementById('rateIn')?.value)||1;
+  const convEl=document.getElementById('fConv');
+  if(sel!=='USD' && rate>0){
+    const sym=sel==='ZAR'?'R':'';
+    convEl.style.display='block';
+    convEl.textContent=`≈ ${sym}${(total*rate).toFixed(2)}`;
+  } else convEl.style.display='none';
+
+  const n=document.getElementById('fNote');
+  if(total===0)       n.textContent='Adjust quantities above to estimate your bill.';
+  else if(total<=30)  n.textContent='Very low usage — solid starting point.';
+  else if(total<=80)  n.textContent='Typical for a small active business.';
+  else if(total<=200) n.textContent='Growing usage — good ROI at this level.';
+  else                n.textContent='High usage — the platform is working hard for you.';
+}
+
+// Init
+applyPreset('starter', document.querySelector('[data-key="starter"]'));
+
+</script>

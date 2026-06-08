@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Fragment+Mono:ital@0;1&family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --y:#FFee32;
+  --dark:#202b30;
+  --bg:#ffffff;
+  --surface:#f8f9fa;
+  --border:#e9ecef;
+  --muted:#6c757d;
+  --mid:#495057;
+  --brand:#2a7ce0;
+  --brand-light:rgba(42,124,224,0.08);
+  --font-title:'Fragment Mono',ui-monospace,monospace;
+  --font-body:'Inter',sans-serif;
+  --r:12px;
+}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--font-body);
+  background:var(--bg);
+  color:var(--dark);
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* grid */
+body::before{
+  content:'';position:fixed;inset:0;
+  background-image:
+    linear-gradient(rgba(0,0,0,0.035) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(0,0,0,0.035) 1px,transparent 1px);
+  background-size:56px 56px;
+  pointer-events:none;z-index:0;
+}
+
+.wrap{position:relative;z-index:1}
+
+/* ── HERO ── */
+.hero{
+  text-align:center;
+  padding:88px 32px 64px;
+  max-width:800px;margin:0 auto;
+}
+.badge{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--dark);color:#fff;
+  font-family:var(--font-title);
+  font-size:10px;font-weight:400;
+  letter-spacing:0.18em;text-transform:uppercase;
+  padding:7px 16px;border-radius:40px;
+  margin-bottom:32px;
+}
+.badge-dot{
+  width:6px;height:6px;border-radius:50%;
+  background:var(--y);
+  animation:blink 2s infinite;
+}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0.25}}
+
+.hero h1{
+  font-family:var(--font-title);
+  font-size:clamp(32px,5.5vw,56px);
+  font-weight:400;line-height:1.1;
+  letter-spacing:-0.02em;
+  margin-bottom:20px;
+  color:var(--dark);
+}
+.hero h1 .hl{
+  display:inline-block;
+  position:relative;white-space:nowrap;
+}
+.hero h1 .hl::after{
+  content:'';
+  position:absolute;
+  left:-2px;right:-2px;bottom:2px;
+  height:11px;
+  background:var(--y);
+  z-index:-1;
+  border-radius:3px;
+  transform:rotate(-0.5deg);
+}
+.hero p{
+  font-size:17px;color:var(--muted);
+  line-height:1.8;max-width:460px;
+  margin:0 auto 48px;font-weight:400;
+}
+
+/* ── TABS (sticky while scrolling) ── */
+.tabs-sentinel{height:1px;margin:0}
+.tabs-sticky{
+  position:sticky;top:0;z-index:20;
+  padding:12px 0 20px;
+  background:transparent;
+  transition:background 0.3s ease;
+}
+.tabs-sticky.is-stuck{
+  background:linear-gradient(to bottom,#fff 0%,#fff 90%,rgba(255,255,255,0) 100%);
+}
+.tabs{
+  display:flex;flex-wrap:wrap;gap:8px;
+  justify-content:center;padding:0 24px 12px;
+}
+.tab{
+  font-family:var(--font-title);
+  font-size:11px;font-weight:400;
+  padding:10px 22px;border-radius:6px;cursor:pointer;
+  background:var(--bg);border:1.5px solid var(--border);
+  color:var(--dark);transition:all 0.2s ease;
+  letter-spacing:0.08em;text-transform:uppercase;
+}
+.tab:hover{border-color:var(--dark);background:var(--surface)}
+.tab.active{background:var(--y);border-color:var(--y);color:var(--dark);box-shadow:0 4px 16px rgba(255,238,50,0.35)}
+
+.tabs-custom{
+  display:flex;justify-content:center;
+  padding:0 24px 0;
+}
+.tab-custom{
+  font-family:var(--font-title);
+  font-size:11px;font-weight:400;
+  padding:10px 22px;border-radius:6px;cursor:pointer;
+  background:var(--brand);border:1.5px solid var(--brand);
+  color:#fff;transition:all 0.2s ease;
+  letter-spacing:0.08em;text-transform:uppercase;
+  box-shadow:0 4px 18px rgba(42,124,224,0.35);
+}
+.tab-custom:hover{
+  background:#1f6bc4;border-color:#1f6bc4;
+  transform:translateY(-2px);
+  box-shadow:0 8px 24px rgba(42,124,224,0.4);
+}
+.tab-custom.active{
+  background:var(--dark);border-color:var(--dark);
+  box-shadow:0 4px 16px rgba(32,43,48,0.25);
+}
+
+/* ── SCENARIO ── */
+.scenario{display:none}
+.scenario.visible{display:block}
+
+/* ── KENNEDY ── */
+.kennedy{
+  max-width:640px;margin:0 auto 72px;
+  padding:16px 32px 0;
+  text-align:center;
+  scroll-margin-top:var(--tabs-h,128px);
+}
+.kennedy h2{
+  font-family:var(--font-title);
+  font-size:clamp(20px,3.2vw,30px);
+  font-weight:400;line-height:1.25;
+  letter-spacing:-0.02em;margin-bottom:14px;
+}
+.kennedy h2 mark{
+  background:var(--y);
+  padding:1px 6px 3px;
+  border-radius:4px;
+  color:var(--dark);
+  font-style:normal;
+}
+.kennedy p{
+  font-size:16px;color:var(--muted);
+  line-height:1.8;max-width:480px;margin:0 auto;
+}
+
+/* ── STORY ── */
+.story{
+  max-width:880px;margin:0 auto;
+  padding:0 32px 32px;
+  position:relative;
+}
+
+/* upcoming steps stay full height; fade in as you scroll */
+.step.step-ahead{
+  transform:translateY(0);
+  transition:opacity 0.45s ease,transform 0.6s cubic-bezier(.4,0,.2,1);
+}
+.step.step-fade-next::before{
+  content:'';
+  position:absolute;inset:0;
+  background:linear-gradient(to bottom,
+    #fff 0%,
+    rgba(255,255,255,0.85) 18%,
+    rgba(255,255,255,0.35) 42%,
+    transparent 68%);
+  pointer-events:none;z-index:3;
+}
+
+/* progress */
+.prog{
+  display:flex;flex-direction:column;
+  position:sticky;top:var(--tabs-h,128px);z-index:10;
+  padding:18px 0 22px;
+  background:transparent;
+}
+.prog-track{
+  order:1;
+  height:2px;background:var(--border);border-radius:2px;overflow:hidden;
+}
+.prog-meta{
+  order:2;
+  font-size:10px;font-weight:700;
+  letter-spacing:0.16em;text-transform:uppercase;
+  color:var(--muted);margin-top:10px;margin-bottom:0;
+}
+.prog-fill{height:100%;background:var(--dark);border-radius:2px;width:0%;transition:width 0.5s cubic-bezier(.4,0,.2,1)}
+
+/* step — zigzag: card left, card right, alternating */
+.step{
+  display:grid;
+  grid-template-columns:1fr 48px 1fr;
+  gap:0 20px;
+  margin-bottom:4px;
+  position:relative;
+  opacity:0;
+  transform:translateY(32px);
+  transition:opacity 0.6s cubic-bezier(.4,0,.2,1),transform 0.6s cubic-bezier(.4,0,.2,1);
+}
+.step.in{opacity:1;transform:translateY(0)}
+
+/* spine */
+.step-spine{
+  grid-column:2;grid-row:1;
+  display:flex;flex-direction:column;align-items:center;
+  padding-top:2px;
+}
+.story>.step:nth-child(2n) .step-card{grid-column:1;grid-row:1}
+.story>.step:nth-child(2n+1) .step-card{grid-column:3;grid-row:1}
+.step-node{
+  width:48px;height:48px;
+  border-radius:50%;
+  background:var(--surface);
+  border:1.5px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;
+  transition:all 0.5s cubic-bezier(.4,0,.2,1);
+  position:relative;z-index:1;
+}
+.step-node svg{
+  width:20px;height:20px;
+  stroke:var(--muted);
+  fill:none;
+  stroke-width:1.75;
+  stroke-linecap:round;stroke-linejoin:round;
+  transition:stroke 0.4s;
+}
+.step.in .step-node{
+  background:var(--y);
+  border-color:var(--y);
+  box-shadow:0 0 0 6px rgba(255,238,50,0.15);
+}
+.step.in .step-node svg{stroke:var(--dark)}
+
+.step-line{
+  flex:1;width:1.5px;
+  background:var(--border);
+  margin:6px 0;min-height:24px;
+  transition:background 0.5s 0.3s;
+}
+.step.in .step-line{background:var(--y)}
+.step:last-child .step-line{display:none}
+
+/* card */
+.step-card{
+  display:flex;flex-direction:column;
+  background:var(--bg);
+  border:1px solid var(--border);
+  border-radius:var(--r);
+  padding:22px 24px;
+  margin-bottom:12px;
+  transition:transform 0.22s ease,border-color 0.4s,box-shadow 0.22s ease;
+  position:relative;overflow:hidden;
+}
+.step-card:hover{
+  transform:translateY(-4px);
+  border-color:#dee2e6;
+  box-shadow:0 10px 32px rgba(32,43,48,0.1);
+}
+.step.in .step-card{
+  border-color:#dee2e6;
+  box-shadow:0 4px 24px rgba(0,0,0,0.07);
+}
+.step.in .step-card:hover{box-shadow:0 12px 36px rgba(32,43,48,0.12)}
+
+.step-tag{
+  font-size:10px;font-weight:700;
+  letter-spacing:0.16em;text-transform:uppercase;
+  color:var(--muted);margin-bottom:7px;
+}
+.step-title{
+  font-family:var(--font-body);
+  font-size:18px;font-weight:600;
+  line-height:1.35;letter-spacing:-0.02em;
+  color:var(--dark);margin-bottom:9px;
+}
+.step-body{
+  font-size:14px;color:rgba(32,43,48,0.72);
+  line-height:1.75;font-weight:400;
+}
+.pill{
+  display:inline-flex;align-items:center;gap:5px;
+  align-self:flex-start;
+  font-size:10px;font-weight:700;
+  padding:5px 12px;border-radius:4px;
+  margin-top:14px;letter-spacing:0.08em;text-transform:uppercase;
+  border:1px solid transparent;
+}
+.p-warn{background:rgba(255,238,50,0.2);color:var(--dark);border-color:rgba(255,238,50,0.45)}
+.p-auto{background:var(--dark);color:var(--y);border-color:var(--dark)}
+.p-ai{background:var(--y);color:var(--dark);border-color:var(--y)}
+.p-mid{background:var(--surface);color:var(--dark);border-color:var(--border)}
+.p-brand{background:var(--brand-light);color:var(--brand);border-color:rgba(42,124,224,0.3)}
+
+/* ── OUTCOME (without → with) ── */
+.outcome{
+  max-width:880px;margin:8px auto 0;
+  padding:0 32px 32px;
+  opacity:0;transform:translateY(20px);
+  transition:opacity 0.6s ease,transform 0.6s ease;
+}
+.outcome.in{opacity:1;transform:translateY(0)}
+.outcome-compare{
+  display:flex;flex-direction:column;
+  align-items:stretch;gap:0;
+}
+.out-block{
+  background:var(--bg);
+  border:1px solid var(--border);
+  border-radius:var(--r);
+  padding:28px 30px;
+  box-shadow:0 2px 12px rgba(32,43,48,0.05);
+  transition:transform 0.22s ease,box-shadow 0.22s ease;
+}
+.out-block:hover{transform:translateY(-2px)}
+.out-without:hover{box-shadow:0 6px 20px rgba(32,43,48,0.08)}
+.out-block h4{
+  font-family:var(--font-body);
+  font-size:12px;font-weight:600;
+  letter-spacing:0.06em;text-transform:uppercase;
+  margin:0 0 12px;
+}
+.out-block p{
+  font-family:var(--font-body);
+  font-size:15px;line-height:1.75;margin:0;
+  color:rgba(32,43,48,0.78);font-weight:400;
+}
+.out-without h4{color:var(--mid)}
+.out-with{
+  border:2px solid var(--brand);
+  box-shadow:0 6px 24px rgba(42,124,224,0.18);
+}
+.out-with:hover{box-shadow:0 10px 32px rgba(42,124,224,0.22)}
+.out-with h4{color:var(--brand)}
+.out-with p{color:var(--dark)}
+.out-flow{
+  display:flex;align-items:center;justify-content:center;
+  padding:14px 0;position:relative;
+}
+.out-flow::before{
+  content:'';position:absolute;
+  left:50%;top:0;bottom:0;width:2px;
+  transform:translateX(-50%);
+  background:linear-gradient(to bottom,var(--border),var(--brand));
+}
+.out-arrow{
+  position:relative;z-index:1;
+  width:36px;height:36px;
+  border-radius:50%;
+  background:var(--brand);color:#fff;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 4px 14px rgba(42,124,224,0.35);
+}
+.out-arrow svg{
+  width:18px;height:18px;
+  stroke:currentColor;fill:none;
+  stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;
+}
+@media(min-width:720px){
+  .outcome-compare{flex-direction:row;align-items:stretch}
+  .out-block{flex:1}
+  .out-flow{
+    flex:0 0 56px;padding:0;
+    flex-direction:column;
+  }
+  .out-flow::before{
+    left:0;right:0;top:50%;bottom:auto;
+    width:auto;height:2px;
+    transform:translateY(-50%);
+    background:linear-gradient(to right,var(--border),var(--brand));
+  }
+  .out-arrow svg{transform:rotate(-90deg)}
+}
+
+/* ── CTA ── */
+.cta{
+  text-align:center;padding:64px 24px 96px;
+}
+.cta p{font-size:15px;color:var(--muted);margin-bottom:20px}
+.cta-btn{
+  display:inline-block;
+  background:var(--dark);color:#fff;
+  font-family:var(--font-body);
+  font-size:14px;font-weight:600;
+  padding:15px 42px;border-radius:8px;
+  text-decoration:none;
+  letter-spacing:0.01em;
+  transition:all 0.2s;
+  border:1.5px solid var(--dark);
+}
+.cta-btn:hover{background:var(--y);color:var(--dark);border-color:var(--y);transform:translateY(-2px);box-shadow:0 8px 28px rgba(255,238,50,0.25)}
+.cta-btn-brand{
+  background:var(--brand);border-color:var(--brand);
+  box-shadow:0 4px 18px rgba(42,124,224,0.3);
+}
+.cta-btn-brand:hover{
+  background:#1f6bc4;border-color:#1f6bc4;color:#fff;
+  box-shadow:0 8px 28px rgba(42,124,224,0.35);
+}
+.cta-support{
+  font-size:14px;color:var(--muted);
+  max-width:420px;margin:0 auto 20px;line-height:1.65;
+}
+.cta-scenario{padding-top:32px;padding-bottom:72px}
+.cta-global.hidden{display:none}
+
+@media(max-width:640px){
+  .story{max-width:640px}
+  .step{grid-template-columns:48px 1fr}
+  .step-spine{grid-column:1}
+  .story>.step:nth-child(2n) .step-card,
+  .story>.step:nth-child(2n+1) .step-card{grid-column:2}
+}
+@media(max-width:520px){
+  .hero{padding:64px 24px 48px}
+  .out-block{padding:22px 20px}
+}
+
+/* SVG icon sets */
+.icon-phone{--p:M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.28h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 9a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="hero">
+  <div class="badge"><span class="badge-dot"></span>Live automation walkthrough</div>
+  <h1>Your business runs<br>while <span class="hl">you don't.</span></h1>
+  <p>Scroll through a real scenario. See step by step what your system does — so no lead, job, or opportunity ever slips through again.</p>
+</div>
+
+<div class="tabs-sentinel" id="tabs-sentinel" aria-hidden="true"></div>
+<nav class="tabs-sticky" id="tabs-sticky" aria-label="Automation scenarios">
+  <div class="tabs">
+    <button class="tab active" onclick="sw('missed',this)">Missed call rescue</button>
+    <button class="tab" onclick="sw('lead',this)">New enquiry</button>
+    <button class="tab" onclick="sw('followup',this)">Quote follow-up</button>
+    <button class="tab" onclick="sw('review',this)">Review request</button>
+    <button class="tab" onclick="sw('connect',this)">Auto connect</button>
+    <button class="tab" onclick="sw('booking',this)">Booking lifecycle</button>
+  </div>
+  <div class="tabs-custom">
+    <button type="button" class="tab-custom" id="tab-custom" onclick="sw('custom',this)">Custom automation</button>
+  </div>
+</nav>
+
+<!-- icons as inline SVG symbols -->
+<svg style="display:none">
+  <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.28h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 9a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+  <symbol id="i-wa" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></symbol>
+  <symbol id="i-task" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></symbol>
+  <symbol id="i-bot" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="10" rx="2"/><circle cx="12" cy="5" r="2"/><path d="M12 7v4"/><line x1="8" y1="15" x2="8" y2="15" stroke-width="3" stroke-linecap="round"/><line x1="12" y1="15" x2="12" y2="15" stroke-width="3"/><line x1="16" y1="15" x2="16" y2="15" stroke-width="3"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></symbol>
+  <symbol id="i-crm" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4.03 3-9 3S3 13.66 3 12"/><path d="M3 5v14c0 1.66 4.03 3 9 3s9-1.34 9-3V5"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></symbol>
+  <symbol id="i-nudge" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></symbol>
+  <symbol id="i-bulb" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="9" y1="18" x2="15" y2="18"/><line x1="10" y1="22" x2="14" y2="22"/><path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14"/></symbol>
+  <symbol id="i-flag" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></symbol>
+  <symbol id="i-smile" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9" stroke-width="3" stroke-linecap="round"/><line x1="15" y1="9" x2="15.01" y2="9" stroke-width="3" stroke-linecap="round"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></symbol>
+  <symbol id="i-warn" viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17" stroke-width="3" stroke-linecap="round"/></symbol>
+</svg>
+
+<!-- ══ MISSED CALL ══ -->
+<div class="scenario visible" id="sc-missed">
+  <div class="kennedy">
+    <h2>Every missed call is a door<br><mark>your competitor walks through.</mark></h2>
+    <p>A prospect calls. You're busy. Without a system, they've found a competitor before you even see the notification. Scroll to see what happens instead.</p>
+  </div>
+  <div class="story" id="st-missed">
+    <div class="prog"><div class="prog-meta"><span id="lbl-missed">Scroll to begin</span></div><div class="prog-track"><div class="prog-fill" id="pf-missed"></div></div></div>
+
+    <div class="step" data-s="missed">
+      <div class="step-spine"><div class="step-node"><svg><use href="#i-phone"/></svg></div><div class="step-line"></div></div>
+      <div class="step-card"><div class="step-tag">What happened</div><div class="step-title">A call comes in — you don't answer</div><div class="step-body">You're with a client, driving, or simply unavailable. The phone rings out. Without a system, this lead is gone in under 60 seconds.</div><span class="pill p-warn">Lead at risk</span></div>
+    </div>
+
+    <div class="step" data-s="missed">
+      <div class="step-spine"><div class="step-node"><svg><use href="#i-wa"/></svg></div><div class="step-line"></div></div>
+      <div class="step-card"><div class="step-tag">Within 30 seconds</div><div class="step-title">WhatsApp message sent automatically</div><div class="step-body">"Hi, we just missed your call — we're on it. Reply here or we'll call you back shortly." Sent before they've put their phone down.</div><span class="pill p-auto">Automated</span></div>
+    </div>
+
+    <div class="step" data-s="missed">
+      <div class="step-spine"><div class="step-node"><svg><use href="#i-task"/></svg></div><div class="step-line"></div></div>
+      <div class="step-card"><div class="step-tag">Your pipeline</div><div class="step-title">Follow-up task created for your team</div><div class="step-body">Name, number, time of call, and a one-click call-back button — sitting in your pipeline. Nothing gets forgotten.</div><span class="pill p-auto">Automated</span></div>
+    </div>
+
+    <div class="step" data-s="missed">
+      <div class="step-spine"><div class="step-node"><svg><use href="#i-bot"/></svg></div><div class="step-line"></div></div>
+      <div class="step-card"><div class="step-tag">If they reply</div><div class="step-title">AI handles the conversation</div><div class="step-body">An AI assistant answers questions, qualifies their need, and books them in — even at 11pm on a Sunday. No human required.</div><span class="pill p-ai">AI-powered</span></div>
+    </div>
+
+    <div class="step" data-s="missed">
+      <div class="step-spine"><div class="step-node"><svg><use href="#i-check"/></svg></div><div class="step-line"></div></div>
+      <div class="step-card"><div class="step-tag">The outcome</div><div class="step-title">Lead captured. You get notified.</div><div class="step-body">You see: "New booking — Sarah, Tuesday 2pm." You didn't chase it. Your competitor never got the chance.</div><span class="pill p-auto">Zero leads lost</span></div>
+    </div>
+  </div>
+  <div class="outcome" id="oc-missed">
+    <div class="outcome-compare">
+      <div class="out-block out-without"><h4>Without automation</h4><p>The call rings out. They Google someone else and book. You never even knew they called.</p></div>
+      <div class="out-flow" aria-hidden="true"><span class="out-arrow"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12l7 7 7-7"/></svg></span></div>
+      <div class="out-block out-with"><h4>With automation</h4><p>They're already booked before you've seen the missed call. WhatsApp sent, pipeline updated — without you lifting a finger.</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ NEW ENQUIRY ══ -->
+<div class="scenario" id="sc-lead">
+  <div class="kennedy">
+    <h2>Odds of reaching a lead<br><mark>drop 80% after 5 minutes.</mark></h2>
+    <p>Someone fills in your contact form. They're warm right now. Most businesses reply hours later — if at all.</p>
+  </div>
+  <div class="story" id="st-lead">
+    <div class="prog"><div class="prog-meta"><span id="lbl-lead">Scroll to begin</span></div><div class="prog-track"><div class="prog-fill" id="pf-lead"></div></div></div>
+    <div class="step" data-s="lead"><div class="step-spine"><div class="step-node"><svg><use href="#i-mail"/></svg></div><div class="step-line"></div></div><div class="step-card"><div class="step-tag">What happened</div><div class="step-title">Contact form submitted on your website</div><div class="step-body">Name, number, and what they need — submitted. They hit send. Now they're waiting. They're still warm right now.</div><span class="pill p-warn">Still warm — act fast</span></div></div>
+    <div class="step" data-s="lead"><div class="step-spine"><div class="step-node"><svg><use href="#i-wa"/></svg></div><div class="step-line"></div></div><div class="step-card"><div class="step-tag">Within 60 seconds</div><div class="step-title">Personalised email and WhatsApp sent</div><div class="step-body">"Hi Sarah, thanks for reaching out!" — using their actual name and enquiry detail. Not a generic auto-reply. They feel seen immediately.</div><span class="pill p-auto">Automated</span></div></div>
+    <div class="step" data-s="lead"><div class="step-spine"><div class="step-node"><svg><use href="#i-crm"/></svg></div><div class="step-line"></div></div><div class="step-card"><div class="step-tag">Behind the scenes</div><div class="step-title">Contact created in your CRM — no manual entry</div><div class="step-body">Details in the system, tagged correctly, right pipeline stage. Your team picks it up immediately. No digging, no data entry.</div><span class="pill p-auto">Automated</span></div></div>
+    <div class="step" data-s="lead"><div class="step-spine"><div class="step-node"><svg><use href="#i-cal"/></svg></div><div class="step-line"></div></div><div class="step-card"><div class="step-tag">Next message</div><div class="step-title">Booking link sent — they choose a time</div><div class="step-body">One tap, they choose a slot and confirm. No back-and-forth. No scheduling calls. Your calendar fills itself.</div><span class="pill p-auto">Automated</span></div></div>
+    <div class="step" data-s="lead"><div class="step-spine"><div class="step-node"><svg><use href="#i-check"/></svg></div><div class="step-line"></div></div><div class="step-card"><div class="step-tag">The outcome</div><div class="step-title">Booked before you knew they enquired</div><div class="step-body">Calendar notification hits your phone. They feel looked after. Your competitor is still typing their reply.</div><span class="pill p-auto">Booked automatically</span></div></div>
+  </div>
+  <div class="outcome" id="oc-lead"><div class="outcome-compare"><div class="out-block out-without"><h4>Without automation</h4><p>They wait hours for a reply. They get impatient, open a competitor's site, and book there instead.</p></div><div class="out-flow" aria-hidden="true"><span class="out-arrow"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12l7 7 7-7"/></svg></span></div><div class="out-block out-with"><h4>With automation</h4><p>Personalised email and WhatsApp in under a minute. Often booked before you knew they enquired.</p></div></div></div>
+</div>
+
+<!-- ══ FOLLOW-UP ══ -->
+<div class="scenario" id="sc-followup">
+  <div class="kennedy">
+    <h2>80% of sales need 5+ follow-ups.<br><mark>Most businesses send one.</mark></h2>
+    <p>You sent the quote. Silence. Most businesses wait and hope. That hope costs real money.</p>
+  </div>
+  <div class="story" id="st-followup">
+    <div class="prog"><div class="prog-meta"><span id="lbl-followup">Scroll to begin</span></div><div class="prog-track"><div class="prog-fill" id="pf-followup"></div></div></div>
+    <div class="step" data-s="followup"><div class="step-spine"><div class="step-node"><svg><use href="#i-doc"/></svg></div><div class="step-line"></div></div><div class="step-card"><div class="step-tag">What happened</div><div class="step-title">Quote sent — no reply after 24 hours</div><div class="step-body">They seemed keen. You sent the numbers. Now silence. Without a system, most businesses wait — and lose the deal quietly.</div><span class="pill p-warn">Most businesses stop here</span></div></div>
+    <div class="step" data-s="followup"><div class="step-spine"><div class="step-node"><svg><use href="#i-nudge"/></svg></div><div class="step-line"></div></div><div class="step-card"><div class="step-tag">Day 2</div><div class="step-title">Friendly nudge sent automatically</div><div class="step-body">"Just checking in — did you get a chance to look it over? Happy to answer any questions." Short, human, no pressure.</div><span class="pill p-auto">Automated</span></div></div>
+    <div class="step" data-s="followup"><div class="step-spine"><div class="step-node"><svg><use href="#i-bulb"/></svg></div><div class="step-line"></div></div><div class="step-card"><div class="step-tag">Day 5</div><div class="step-title">Value-add follow-up — not just "checking in"</div><div class="step-body">A relevant case study, a testimonial, or an answer to a common concern. This is the message where deals get unstuck.</div><span class="pill p-auto">Automated</span></div></div>
+    <div class="step" data-s="followup"><div class="step-spine"><div class="step-node"><svg><use href="#i-phone"/></svg></div><div class="step-line"></div></div><div class="step-card"><div class="step-tag">Day 8</div><div class="step-title">Call task created for your team</div><div class="step-body">After two automated touches, a human task fires: "Call this contact." Full context already in the CRM. No digging required.</div><span class="pill p-mid">Handoff to human</span></div></div>
+    <div class="step" data-s="followup"><div class="step-spine"><div class="step-node"><svg><use href="#i-check"/></svg></div><div class="step-line"></div></div><div class="step-card"><div class="step-tag">The outcome</div><div class="step-title">Deal closed — or cleanly put on ice</div><div class="step-body">Say yes at any point and the sequence stops. A "not now" is logged — not forgotten. Revenue that would have evaporated is recovered.</div><span class="pill p-auto">Nothing falls through</span></div></div>
+  </div>
+  <div class="outcome" id="oc-followup"><div class="outcome-compare"><div class="out-block out-without"><h4>Without automation</h4><p>One follow-up, then silence. You forget. They forget. The deal quietly dies.</p></div><div class="out-flow" aria-hidden="true"><span class="out-arrow"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12l7 7 7-7"/></svg></span></div><div class="out-block out-with"><h4>With automation</h4><p>Timed nudges, value-add messages, then a call task — same every time, busy week or slow week.</p></div></div></div>
+</div>
+
+<!-- ══ REVIEW ══ -->
+<div class="scenario" id="sc-review">
+  <div class="kennedy">
+    <h2>Your reputation is your<br><mark>most valuable asset.</mark></h2>
+    <p>88% of buyers trust online reviews as much as a personal recommendation. Most businesses leave collecting them — and replying to them — entirely to chance.</p>
+  </div>
+  <div class="story" id="st-review">
+    <div class="prog"><div class="prog-meta"><span id="lbl-review">Scroll to begin</span></div><div class="prog-track"><div class="prog-fill" id="pf-review"></div></div></div>
+    <div class="step" data-s="review"><div class="step-spine"><div class="step-node"><svg><use href="#i-flag"/></svg></div><div class="step-line"></div></div><div class="step-card"><div class="step-tag">What happened</div><div class="step-title">Job marked as complete</div><div class="step-body">You flip a stage in your system — "Done." That single action is all it takes. Everything that follows runs automatically.</div><span class="pill p-mid">One action — then hands-free</span></div></div>
+    <div class="step" data-s="review"><div class="step-spine"><div class="step-node"><svg><use href="#i-smile"/></svg></div><div class="step-line"></div></div><div class="step-card"><div class="step-tag">A few hours later</div><div class="step-title">"How did we do?" sent via WhatsApp</div><div class="step-body">Short, warm, personal. Tap happy — they get a review link. Tap unhappy — they get a private feedback form. Right path for every customer.</div><span class="pill p-auto">Automated</span></div></div>
+    <div class="step" data-s="review"><div class="step-spine"><div class="step-node"><svg><use href="#i-star"/></svg></div><div class="step-line"></div></div><div class="step-card"><div class="step-tag">Happy path</div><div class="step-title">Direct link to leave a Google review</div><div class="step-body">One tap. They're on the Google review page, still feeling good about the job. Friction removed. Reviews go up.</div><span class="pill p-auto">Automated</span></div></div>
+    <div class="step" data-s="review"><div class="step-spine"><div class="step-node"><svg><use href="#i-bot"/></svg></div><div class="step-line"></div></div><div class="step-card"><div class="step-tag">When reviews land</div><div class="step-title">AI replies to every Google review</div><div class="step-body">A new review posts — good or bad. AI drafts a thoughtful, on-brand reply and publishes it for you. You look responsive without living in Google Business Profile.</div><span class="pill p-ai">AI-powered</span></div></div>
+    <div class="step" data-s="review"><div class="step-spine"><div class="step-node"><svg><use href="#i-shield"/></svg></div><div class="step-line"></div></div><div class="step-card"><div class="step-tag">Unhappy path</div><div class="step-title">Negative feedback captured privately</div><div class="step-body">They go to a private form. You find out, you fix it — before it becomes a public 1-star review that costs you future customers.</div><span class="pill p-mid">Reputation protected</span></div></div>
+    <div class="step" data-s="review"><div class="step-spine"><div class="step-node"><svg><use href="#i-check"/></svg></div><div class="step-line"></div></div><div class="step-card"><div class="step-tag">The outcome</div><div class="step-title">Reviews grow — without the awkward ask</div><div class="step-body">Every job. Every time. Automatically. Your rating climbs consistently. New customers trust you before they've even called.</div><span class="pill p-auto">Fully automated</span></div></div>
+  </div>
+  <div class="outcome" id="oc-review"><div class="outcome-compare"><div class="out-block out-without"><h4>Without automation</h4><p>Reviews trickle in by luck. Replies get ignored. Rating stalls while competitors pull ahead.</p></div><div class="out-flow" aria-hidden="true"><span class="out-arrow"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12l7 7 7-7"/></svg></span></div><div class="out-block out-with"><h4>With automation</h4><p>Every happy client is asked at the right moment. AI replies to every review. Your rating grows steadily.</p></div></div></div>
+</div>
+
+<!-- ══ AUTO CONNECT ══ -->
+<div class="scenario" id="sc-connect">
+  <div class="kennedy">
+    <h2>Your next client just filled in a form.<br><mark>Your phone is already ringing.</mark></h2>
+    <p>Most businesses find out about a new enquiry when they happen to check their inbox. With the right system, you're connected to that lead in seconds — before they've even closed the tab.</p>
+  </div>
+  <div class="story" id="st-connect">
+    <div class="prog"><div class="prog-meta"><span id="lbl-connect">Scroll to begin</span></div><div class="prog-track"><div class="prog-fill" id="pf-connect"></div></div></div>
+    <div class="step" data-s="connect"><div class="step-spine"><div class="step-node"><svg><use href="#i-mail"/></svg></div><div class="step-line"></div></div><div class="step-card"><div class="step-tag">What happened</div><div class="step-title">Contact form submitted on your website</div><div class="step-body">A prospect fills in their name, number, and what they need. They hit submit. The clock starts immediately.</div><span class="pill p-warn">Lead is live right now</span></div></div>
+    <div class="step" data-s="connect"><div class="step-spine"><div class="step-node"><svg><use href="#i-phone"/></svg></div><div class="step-line"></div></div><div class="step-card"><div class="step-tag">Within 60 seconds</div><div class="step-title">The system calls you first</div><div class="step-body">Your phone rings. You answer. The system plays a short message — "You have a new lead: John Smith, interested in X." Press 1 and you're connected to the lead instantly, while they're still warm.</div><span class="pill p-auto">Automated</span></div></div>
+    <div class="step" data-s="connect"><div class="step-spine"><div class="step-node"><svg><use href="#i-wa"/></svg></div><div class="step-line"></div></div><div class="step-card"><div class="step-tag">Simultaneously</div><div class="step-title">Lead receives a WhatsApp confirmation</div><div class="step-body">"Hi John, thanks for reaching out — someone from our team will be in touch shortly." They feel acknowledged immediately, even before you've spoken.</div><span class="pill p-auto">Automated</span></div></div>
+    <div class="step" data-s="connect"><div class="step-spine"><div class="step-node"><svg><use href="#i-crm"/></svg></div><div class="step-line"></div></div><div class="step-card"><div class="step-tag">Behind the scenes</div><div class="step-title">Contact logged and pipeline updated</div><div class="step-body">Every detail from the form is captured in your CRM automatically. Call attempt recorded. Stage set. If you don't connect, a follow-up sequence starts on its own.</div><span class="pill p-auto">Automated</span></div></div>
+    <div class="step" data-s="connect"><div class="step-spine"><div class="step-node"><svg><use href="#i-check"/></svg></div><div class="step-line"></div></div><div class="step-card"><div class="step-tag">The outcome</div><div class="step-title">You spoke to the lead before your competitor knew they existed</div><div class="step-body">Speed to lead wins deals. The system makes sure you're always first — without you having to watch your inbox all day.</div><span class="pill p-auto">First contact every time</span></div></div>
+  </div>
+  <div class="outcome" id="oc-connect"><div class="outcome-compare"><div class="out-block out-without"><h4>Without automation</h4><p>They spot the enquiry an hour later. By the time they call, the lead has already moved on.</p></div><div class="out-flow" aria-hidden="true"><span class="out-arrow"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12l7 7 7-7"/></svg></span></div><div class="out-block out-with"><h4>With automation</h4><p>Your phone rings the moment they submit. You're talking to them in under a minute — always first.</p></div></div></div>
+</div>
+
+<!-- ══ BOOKING LIFECYCLE ══ -->
+<div class="scenario" id="sc-booking">
+  <div class="kennedy">
+    <h2>A booking isn't the finish line.<br><mark>It's just the beginning.</mark></h2>
+    <p>Most service businesses treat a confirmed booking as job done. The ones that win treat it as the start of a relationship — and let their system do the work at every step.</p>
+  </div>
+  <div class="story" id="st-booking">
+    <div class="prog"><div class="prog-meta"><span id="lbl-booking">Scroll to begin</span></div><div class="prog-track"><div class="prog-fill" id="pf-booking"></div></div></div>
+    <div class="step" data-s="booking"><div class="step-spine"><div class="step-node"><svg><use href="#i-cal"/></svg></div><div class="step-line"></div></div><div class="step-card"><div class="step-tag">Step 1</div><div class="step-title">Client books online — any time, any device</div><div class="step-body">They choose a date and time from your live calendar, fill in their details, and confirm. No phone calls. No back-and-forth. Booking confirmed instantly.</div><span class="pill p-auto">Self-service booking</span></div></div>
+    <div class="step" data-s="booking"><div class="step-spine"><div class="step-node"><svg><use href="#i-mail"/></svg></div><div class="step-line"></div></div><div class="step-card"><div class="step-tag">Immediately after booking</div><div class="step-title">Confirmation sent automatically</div><div class="step-body">Email and WhatsApp confirmation lands instantly. Date, time, what to expect, and any preparation instructions — all personalised. They feel confident and looked after from the first moment.</div><span class="pill p-auto">Automated</span></div></div>
+    <div class="step" data-s="booking"><div class="step-spine"><div class="step-node"><svg><use href="#i-wa"/></svg></div><div class="step-line"></div></div><div class="step-card"><div class="step-tag">24 hours before</div><div class="step-title">Reminder sent via WhatsApp</div><div class="step-body">"Just a reminder — your appointment is tomorrow at 10am. Reply here if you need to reschedule." No-shows drop. Cancellations happen early enough to refill the slot.</div><span class="pill p-auto">Automated</span></div></div>
+    <div class="step" data-s="booking"><div class="step-spine"><div class="step-node"><svg><use href="#i-flag"/></svg></div><div class="step-line"></div></div><div class="step-card"><div class="step-tag">After the appointment</div><div class="step-title">Job marked complete — sequence fires</div><div class="step-body">One stage change in your system triggers everything that follows. No manual steps. No relying on someone to remember.</div><span class="pill p-mid">One action — then hands-free</span></div></div>
+    <div class="step" data-s="booking"><div class="step-spine"><div class="step-node"><svg><use href="#i-smile"/></svg></div><div class="step-line"></div></div><div class="step-card"><div class="step-tag">A few hours later</div><div class="step-title">Check-in message sent</div><div class="step-body">"How did everything go?" A short, warm WhatsApp message checks in. Happy — they get a review link. Not happy — they get a private feedback form. Every client handled correctly.</div><span class="pill p-auto">Automated</span></div></div>
+    <div class="step" data-s="booking"><div class="step-spine"><div class="step-node"><svg><use href="#i-check"/></svg></div><div class="step-line"></div></div><div class="step-card"><div class="step-tag">The outcome</div><div class="step-title">Review collected. Client relationship maintained.</div><div class="step-body">Your Google rating climbs. The client feels valued. And if the service calls for it, a rebooking prompt goes out automatically at the right interval — keeping your calendar full.</div><span class="pill p-auto">Fully automated</span></div></div>
+  </div>
+  <div class="outcome" id="oc-booking"><div class="outcome-compare"><div class="out-block out-without"><h4>Without automation</h4><p>Booking confirmed — then nothing. No reminders, no check-ins, no reviews. Clients drift and the calendar stays patchy.</p></div><div class="out-flow" aria-hidden="true"><span class="out-arrow"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12l7 7 7-7"/></svg></span></div><div class="out-block out-with"><h4>With automation</h4><p>Confirmations, reminders, check-ins, and review requests — every client, every time, without you chasing it.</p></div></div></div>
+</div>
+
+<!-- ══ CUSTOM AUTOMATION ══ -->
+<div class="scenario" id="sc-custom">
+  <div class="kennedy">
+    <h2>Your business doesn't fit a template.<br><mark>Your automation shouldn't either.</mark></h2>
+    <p>Every business has a process that's costing time or money. We find it, map it, and automate it — so your team can focus on work that pays.</p>
+  </div>
+  <div class="story" id="st-custom">
+    <div class="prog"><div class="prog-meta"><span id="lbl-custom">Scroll to begin</span></div><div class="prog-track"><div class="prog-fill" id="pf-custom"></div></div></div>
+
+    <div class="step" data-s="custom"><div class="step-spine"><div class="step-node"><svg><use href="#i-bulb"/></svg></div><div class="step-line"></div></div><div class="step-card"><div class="step-tag">What we start with</div><div class="step-title">We map your current process</div><div class="step-body">Where time is lost, what gets missed, and what's still being done by hand — before we build anything.</div></div></div>
+
+    <div class="step" data-s="custom"><div class="step-spine"><div class="step-node"><svg><use href="#i-doc"/></svg></div><div class="step-line"></div></div><div class="step-card"><div class="step-tag">Example</div><div class="step-title">Client onboarding — built once</div><div class="step-body">Welcome email, documents, intro call, chasing details — set up once, then it runs for every new client.</div><span class="pill p-auto">Automated</span></div></div>
+
+    <div class="step" data-s="custom"><div class="step-spine"><div class="step-node"><svg><use href="#i-wa"/></svg></div><div class="step-line"></div></div><div class="step-card"><div class="step-tag">Example</div><div class="step-title">DMs and WhatsApp — answered instantly</div><div class="step-body">Leads from social and WhatsApp get qualified, replied to, and routed — 24/7, without someone watching the inbox.</div><span class="pill p-ai">AI-powered</span></div></div>
+
+    <div class="step" data-s="custom"><div class="step-spine"><div class="step-node"><svg><use href="#i-task"/></svg></div><div class="step-line"></div></div><div class="step-card"><div class="step-tag">The build</div><div class="step-title">Built around how you actually work</div><div class="step-body">Your steps, your language, your team — not a generic template. Usually live in two to three weeks.</div><span class="pill p-brand">Built for you</span></div></div>
+
+    <div class="step" data-s="custom"><div class="step-spine"><div class="step-node"><svg><use href="#i-check"/></svg></div><div class="step-line"></div></div><div class="step-card"><div class="step-tag">The outcome</div><div class="step-title">Less admin. More room to grow.</div><div class="step-body">Repetitive work runs in the background. Your team focuses on clients — and the system scales as you do.</div><span class="pill p-brand">Ongoing and scalable</span></div></div>
+  </div>
+  <div class="outcome" id="oc-custom"><div class="outcome-compare"><div class="out-block out-without"><h4>Without automation</h4><p>Everyone knows something should be easier — but it never gets fixed. The same tasks pile up and growth stalls.</p></div><div class="out-flow" aria-hidden="true"><span class="out-arrow"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12l7 7 7-7"/></svg></span></div><div class="out-block out-with"><h4>With automation</h4><p>Repetitive work disappears. Your team does the high-value work — and you can take on more without extra overhead.</p></div></div></div>
+  <div class="cta cta-scenario">
+    <p class="cta-support">No commitment. We'll show you exactly where automation fits in your business.</p>
+    <a class="cta-btn cta-btn-brand" href="https://incomemavericks.com/demo" target="_blank" rel="noopener">Let's map your process →</a>
+  </div>
+</div>
+
+<div class="cta cta-global" id="cta-global">
+  <p>Ready to see this running in your business?</p>
+  <a class="cta-btn" href="https://incomemavericks.com/demo" target="_blank">Book a demo →</a>
+</div>
+
+</div>
+
+<script>
+const PROG_LINE=0.4;
+
+const obsO=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{e.target.classList.toggle('in',e.isIntersecting)});
+},{threshold:0.15});
+
+function updateSequence(s){
+  if(!s)return;
+  const steps=[...document.querySelectorAll(`#st-${s} .step`)];
+  if(!steps.length)return;
+  const trigger=window.innerHeight*PROG_LINE;
+  const vh=window.innerHeight;
+  const lastIdx=steps.length-1;
+  let activeIdx=0;
+  let done=0;
+  steps.forEach((step,i)=>{
+    if(step.getBoundingClientRect().top<trigger){activeIdx=i;done++}
+  });
+  const lastRect=steps[lastIdx].getBoundingClientRect();
+  if(lastRect.top<vh*0.9||done>=steps.length)activeIdx=lastIdx;
+  const sequenceDone=activeIdx>=lastIdx;
+  steps.forEach((step,i)=>{
+    step.classList.remove('step-fade-next');
+    if(sequenceDone){
+      step.classList.add('in');
+      step.classList.remove('step-ahead');
+      step.style.opacity='';
+      return;
+    }
+    const ahead=i>activeIdx;
+    step.classList.toggle('in',!ahead);
+    step.classList.toggle('step-ahead',ahead);
+    if(ahead){
+      const top=step.getBoundingClientRect().top;
+      const reveal=1-Math.min(1,Math.max(0,(top-trigger)/(vh*0.55)));
+      step.style.opacity=(0.14+reveal*0.86).toFixed(2);
+      if(i===activeIdx+1&&reveal<0.92)step.classList.add('step-fade-next');
+    }else step.style.opacity='';
+  });
+  const total=steps.length;
+  const f=document.getElementById('pf-'+s);
+  const l=document.getElementById('lbl-'+s);
+  if(f)f.style.width=Math.round((activeIdx+1)/total*100)+'%';
+  if(l)l.textContent=activeIdx===0&&done===0?'Scroll to begin':sequenceDone?'Sequence complete':'Step '+(activeIdx+1)+' of '+total;
+}
+
+function setTabsHeight(){
+  const nav=document.getElementById('tabs-sticky');
+  if(nav)document.documentElement.style.setProperty('--tabs-h',nav.offsetHeight+'px');
+}
+
+function initTabsSticky(){
+  const nav=document.getElementById('tabs-sticky');
+  const sentinel=document.getElementById('tabs-sentinel');
+  if(!nav||!sentinel)return;
+  const io=new IntersectionObserver(([e])=>{
+    nav.classList.toggle('is-stuck',!e.isIntersecting);
+    setTabsHeight();
+  },{threshold:0});
+  io.observe(sentinel);
+}
+
+function scrollToScenario(id){
+  const header=document.getElementById('sc-'+id)?.querySelector('.kennedy');
+  if(!header)return;
+  const tabsH=parseInt(getComputedStyle(document.documentElement).getPropertyValue('--tabs-h'),10)||128;
+  const top=header.getBoundingClientRect().top+window.scrollY-tabsH-16;
+  window.scrollTo({top:Math.max(0,top),behavior:'smooth'});
+}
+
+let scrollRaf=0;
+function onScroll(){
+  if(scrollRaf)return;
+  scrollRaf=requestAnimationFrame(()=>{
+    scrollRaf=0;
+    const step=document.querySelector('.scenario.visible .story .step');
+    if(step)updateSequence(step.dataset.s);
+  });
+}
+window.addEventListener('scroll',onScroll,{passive:true});
+window.addEventListener('resize',()=>{setTabsHeight();onScroll();},{passive:true});
+
+function observe(){
+  obsO.disconnect();
+  document.querySelectorAll('.scenario.visible .outcome').forEach(el=>obsO.observe(el));
+  const step=document.querySelector('.scenario.visible .story .step');
+  if(step)updateSequence(step.dataset.s);
+}
+
+function sw(id,el){
+  obsO.disconnect();
+  document.querySelectorAll('.scenario').forEach(s=>s.classList.remove('visible'));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  const tabCustom=document.getElementById('tab-custom');
+  if(tabCustom)tabCustom.classList.remove('active');
+  document.getElementById('sc-'+id).classList.add('visible');
+  if(el)el.classList.add('active');
+  const ctaGlobal=document.getElementById('cta-global');
+  if(ctaGlobal)ctaGlobal.classList.toggle('hidden',id==='custom');
+  const oc=document.getElementById('oc-'+id);
+  if(oc)oc.classList.remove('in');
+  document.querySelectorAll('.step').forEach(s=>{
+    s.classList.remove('in','step-ahead','step-fade-next');
+    s.style.opacity='';
+  });
+  updateSequence(id);
+  setTimeout(()=>{
+    observe();
+    scrollToScenario(id);
+  },60);
+}
+
+setTabsHeight();
+initTabsSticky();
+observe();
+</script>
+</body>
+</html>
